@@ -1,14 +1,17 @@
 **Using the "PRG" version:**
 
 `DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\file.scx"`       Generates the Text version
+
 `DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\file.sc2"`       Regenerates the Binary version
+
 `DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\proj.pjx", "*"`  Generates the Text files for all the files in the PJX, including the PJX
+
 `DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\proj.pj2", "*"`  Regenerates the Binary files for all the files in the PJ2
+
 `DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\proj.pjx", "*-"` Generates the Text files for all the files in the PJX, excluding the PJX
+
 `DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\file.vcx::cus_client"` Regenerates only the Text version of the individual class cus_client of file.vcx (with UseClassPerFile:1 or 2)
 
-  
-  
 **Using the "Object" version:**
 
 *-- Instancing directly from the EXE (fastest way, only EXE needed)
