@@ -48,15 +48,12 @@ When using the EXE, you can use any combination of ("BIN2PRG", "PRG2BIN", "INTER
 
 The cType and cInputFile parameters order can be swapped. This is useful when dealing with Windows shortcuts, on which fixed parameters must be in the shortcut and the filename is an external variable parameter received when SendingTo FoxBin2Prg with right-click on File Manager.
 
-&lt;params&gt; are:Param.Type and Description (!=Required | ?=Optional) (@=by reference | v=by value), (IN/OUT)
-
- cInputFile (v! IN ) Path+Filename of the file to convert, or Path+Filename::classname for generating individual class with UseClassPerFile:1 or 2. For VSS compatibility, can have a cType letter to query the support type.
-
- cType (v? IN ) For VSS compatibility, indicates the file type (d=DBC, D=DBF, K=Form, B=Label, M=Menu, R=Report, V=Class), -or- indicates some extra combinable options separated by "-" =&gt; "BIN2PRG-PRG2BIN-INTERACTIVE-SHOWMSG" -or- can be a "*" (only when cInputFile is a PJX/PJ2) which indicates that all project files must be processed
-
- cTextName (v? IN ) For VSS compatibility, name of the Text version of the file
-
- lGenText (v? IN ) For VSS compatibility, .T.=Generate Text, .F.=Generate Binary. _**Note:** cType have predominance over lGenText_
+Parameter | Param Type <br/>(v: byValue @: by Reference | Required | Description | (IN/OUT)
+--------- | ------------------------------------------- | -------- | ----------- | --------
+cInputFile | v | Y | Path+Filename of the file to convert, or Path+Filename::classname for generating individual class with UseClassPerFile:1 or 2. For VSS compatibility, can have a cType letter to query the support type. | IN
+cType | v | N | For VSS compatibility, indicates the file type (d=DBC, D=DBF, K=Form, B=Label, M=Menu, R=Report, V=Class), <br/>-or- indicates some extra combinable options separated by "-" "BIN2PRG-PRG2BIN-INTERACTIVE-SHOWMSG" <br/>-or- _*If*_ cInputFile is a PJX/PJ2 the type can be a "*". This which indicates that all project files must be processed. This allows an entire project to be reconstructed from text files with a single command. | IN
+cTextName | v | N | Primarily for VSS compatibility, name of the Text version of the file. | IN
+lGenText | v | N | Primarily for VSS compatibility to accept their parameters. <br/>.T.=Generate Text, .F.=Generate Binary. <br/>_**Note:** the cType parameter has predominance over lGenText_ | IN
 
  cDontShowErrors (v? IN ) '1' for NOT showing errors with MESSAGEBOX
 
