@@ -51,30 +51,18 @@ The cType and cInputFile parameters order can be swapped. This is useful when de
 Parameter | Param Type <br/>(v: byValue @: by Reference | Required | Description | (IN/OUT)
 --------- | ------------------------------------------- | -------- | ----------- | --------
 cInputFile | v | Y | Path+Filename of the file to convert, or Path+Filename::classname for generating individual class with UseClassPerFile:1 or 2. For VSS compatibility, can have a cType letter to query the support type. | IN
-cType | v | N | For VSS compatibility, indicates the file type (d=DBC, D=DBF, K=Form, B=Label, M=Menu, R=Report, V=Class), <br/>-or- indicates some extra combinable options separated by "-" "BIN2PRG-PRG2BIN-INTERACTIVE-SHOWMSG" <br/>-or- _*If*_ cInputFile is a PJX/PJ2 the type can be a "*". This which indicates that all project files must be processed. This allows an entire project to be reconstructed from text files with a single command. | IN
+cType | v | N | For VSS compatibility, indicates the file type (d=DBC, D=DBF, K=Form, B=Label, M=Menu, R=Report, V=Class) <br/><br/>*-or-* indicates some extra combinable options separated by "-" "BIN2PRG-PRG2BIN-INTERACTIVE-SHOWMSG" <br/><br/>*-or-* _*If*_ cInputFile is a PJX/PJ2 the type can be a "*". This which indicates that all project files must be processed. This allows an entire project to be reconstructed from text files with a single command. | IN
 cTextName | v | N | Primarily for VSS compatibility, name of the Text version of the file. | IN
 lGenText | v | N | Primarily for VSS compatibility to accept their parameters. <br/>.T.=Generate Text, .F.=Generate Binary. <br/>_**Note:** the cType parameter has predominance over lGenText_ | IN
-
- cDontShowErrors (v? IN ) '1' for NOT showing errors with MESSAGEBOX
-
- cDebug (v? IN ) '1' for debugging on the error point (just development mode)
-
- cDontShowProgress (v? IN ) '1' for NOT showing the progress bar
-
- cOriginalFileName (v? IN ) For cases when inputFile is a temp name and you want the correct original name (for example: inside PJ2 files and headers)
-
- cRecompile (v? IN ) If a Path is provided, the binary is recompiled from it. If called from SCCAPI, it's True, else it's False
-
- oModulo (@? OUT) Internal use for Unit Testing
-
- oEx (@? OUT) Exception object
-
- cNoTimestamps (v? IN ) '1' or empty for clearing timestamp, '0' for not clearing it
-
- cBackupLevels (v? IN ) Number of backup levels for converted files. '0'=No backups, default is '1' .bak
-
- cClearUniqueID (v? IN ) '1' or empty for clearing UIDs inside tx2, '0' for not clearing it. Default is '1'
-
- cOptimizeByFilestamp (v? IN ) '1' for not regenerating target file when its timestamp is greater than source file. Default is '0' (disabled)
-
- cCFG_File (v? IN ) Allow specifying a CFG in a special directory
+cDontShowErrors | v | N | '1' for NOT showing errors with MESSAGEBOX | IN
+cDebug | v | N | '1' for debugging on the error point (just development mode) | IN
+cDontShowProgress | v | N | '1' for NOT showing the progress bar | IN
+cOriginalFileName | v | N | For cases when inputFile is a temp name and you want the correct original name (for example: inside PJ2 files and headers) | IN
+cRecompile | v | N | If a Path is provided, the binary is recompiled from it. If called from SCCAPI, it's True, else it's False | IN 
+oModulo | @ | N | Internal use for Unit Testing | OUT
+oEx | @ | N | Exception object | OUT
+cNoTimestamps | v | N | '1' or empty for clearing timestamp, '0' for not clearing it | IN
+cBackupLevels | v | N | Number of backup levels for converted files. '0'=No backups, default is '1' .bak | IN
+cClearUniqueID | v | N | '1' or empty for clearing UIDs inside tx2, '0' for not clearing it. Default is '1' | IN
+cOptimizeByFilestamp | v | N | '1' for not regenerating target file when its timestamp is greater than source file. Default is '0' (disabled) | IN
+cCFG_File | v | N | Allow specifying a CFG in a special directory | IN
