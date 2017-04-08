@@ -14,33 +14,34 @@
 
 **Using the "Object" version:**
 
-*-- Instancing directly from the EXE (fastest way, only EXE needed)
-LOCAL loCnv AS c_foxbin2prg OF "FOXBIN2PRG.PRG"
-SET PROCEDURE TO "&lt;Path&gt;\FOXBIN2PRG.EXE"
-loCnv = CREATEOBJECT("c_foxbin2prg")
-loCnv.execute( &lt;params&gt; )
+### Instancing directly from the EXE (fastest way, only EXE needed)
+
+    LOCAL loCnv AS c_foxbin2prg OF "FOXBIN2PRG.PRG"
+    SET PROCEDURE TO "&lt;Path&gt;\FOXBIN2PRG.EXE"
+    loCnv = CREATEOBJECT("c_foxbin2prg")
+    loCnv.execute( &lt;params&gt; )
 
 -or this way also-
 
-*-- Instancing from the PRG (you also need various files, like the 27 props*.txt)
-LOCAL loCnv AS c_foxbin2prg OF "FOXBIN2PRG.PRG"
-loCnv = NEWOBJECT("c_foxbin2prg", "&lt;Path&gt;\FOXBIN2PRG.PRG")
-loCnv.execute( &lt;params&gt; )
+### Instancing from the PRG (you also need various files, like the 27 props*.txt)
 
-  
-  
+    LOCAL loCnv AS c_foxbin2prg OF "FOXBIN2PRG.PRG"
+    loCnv = NEWOBJECT("c_foxbin2prg", "&lt;Path&gt;\FOXBIN2PRG.PRG")
+    loCnv.execute( &lt;params&gt; )
+
 **Syntax:**  
- There are some differences in the parameters when you call foxBin2prg.exe from the outside (with RUN or from another EXE), or when using it as an object and work directly with the "execute" method, which is more flexible and has more options:
+
+There are some differences in the parameters when you call foxBin2prg.exe from the outside (with RUN or from another EXE), or when using it as an object and work directly with the "execute" method, which is more flexible and has more options:
 
 EXE/objectParametersReturn value
 
- FoxBin2Prg.EXE cInputFile [,cType [,cTextName [,lGenText [,cDontShowErrors [,cDebug [,cDontShowProgress [,cOriginalFileName [,cRecompile [,cNoTimestamps [,cCFG_File] ] ] ] ] ] ] ] ] ] ErrorLevel 0=OK, 1=ERR
+`FoxBin2Prg.EXE cInputFile [,cType [,cTextName [,lGenText [,cDontShowErrors [,cDebug [,cDontShowProgress [,cOriginalFileName [,cRecompile [,cNoTimestamps [,cCFG_File] ] ] ] ] ] ] ] ] ] ErrorLevel 0=OK, 1=ERR`
 
- obj.execute() cInputFile [,cType [,cTextName [,lGenText [,cDontShowErrors [,cDebug [,cDontShowProgress [,oModule [,oEx [,lRelanzarError [,cOriginalFileName [,cRecompile [,cNoTimestamps [,cBackupLevels [,cClearUniqueID [,cOptimizeByFilestamp [,cCFG_File] ] ] ] ] ] ] ] ] ] ] ] ] ] ] 0=OK, num=VFP Error code
+`obj.execute() cInputFile [,cType [,cTextName [,lGenText [,cDontShowErrors [,cDebug [,cDontShowProgress [,oModule [,oEx [,lRelanzarError [,cOriginalFileName [,cRecompile [,cNoTimestamps [,cBackupLevels [,cClearUniqueID [,cOptimizeByFilestamp [,cCFG_File] ] ] ] ] ] ] ] ] ] ] ] ] ] ] 0=OK, num=VFP Error code`
+ 
+**Note:** 
 
-  
-  
-_**Note:** When using the EXE, if using any combination of ("BIN2PRG", "PRG2BIN", "INTERACTIVE", "SHOWMSG") separated by a "-", cType and cInputFile parameters can be swapped. This is useful when dealing with Windows shortcuts, on which fixed parameters must be in the shortcut and the filename is an external variable parameter received when SendingTo FoxBin2Prg with right-click on File Manager._
+When using the EXE, if using any combination of ("BIN2PRG", "PRG2BIN", "INTERACTIVE", "SHOWMSG") separated by a "-", cType and cInputFile parameters can be swapped. This is useful when dealing with Windows shortcuts, on which fixed parameters must be in the shortcut and the filename is an external variable parameter received when SendingTo FoxBin2Prg with right-click on File Manager.
 
 &lt;params&gt; are:Param.Type and Description (!=Required | ?=Optional) (@=by reference | v=by value), (IN/OUT)
 
