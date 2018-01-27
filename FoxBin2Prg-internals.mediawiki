@@ -12,6 +12,9 @@ Special remark on Merge operation is made, because it is the most difficult and 
 '''''Note: You came from Visual SourceSafe and have the .pjm but not the real pjx project?'''''
 
 No problem, just convert the .pjm to .pjx/.pjt sending to FoxBin2Prg, and it generates the real project again.
+<br />
+<br />
+<br />
 
 = These are the FoxBin2Prg.cfg configuration file settings and their meaning =
 
@@ -96,6 +99,9 @@ No problem, just convert the .pjm to .pjx/.pjt sending to FoxBin2Prg, and it gen
 | Language: (auto)
 | Language of shown messages and LOGs. EN=English, FR=French, ES=Espaï¿½ol, DE=German, Not defined = AUTOMATIC [DEFAULT] (using VERSION(3))
 |}
+<br />
+<br />
+<br />
 
 = FoxBin2Prg Internals =
 
@@ -108,7 +114,7 @@ In TX2 files and starting from v1.19.12, the ZOrder, that determines the order o
 TX2 files keep lists of objects and their metadata in a special OBJECTDATA tag, in which the order of the list is the ZOrder of the object, like this example:
 
 <pre>
-DEFINE CLASS cnt_controls AS container 		&& "cnt_controls" class description
+ DEFINE CLASS cnt_controls AS container 		&& "cnt_controls" class description
   	*< CLASSDATA: Baseclass="container" Timestamp="" Scale="Pixels" Uniqueid="" />
  
  	*-- OBJECTDATA items order determines ZOrder
@@ -120,8 +126,10 @@ DEFINE CLASS cnt_controls AS container 		&& "cnt_controls" class description
  	*< OBJECTDATA: ObjPath="Check3" UniqueID="" Timestamp="" />
 </pre>
 
-
 This way, you can rearrange the items to alter their ZOrder, and this does auto-renumbering when regenerating binaries.
+<br />
+<br />
+<br />
 
 == RemoveZOrderSetFromProps setting ==
 
@@ -132,34 +140,45 @@ Starting at v1.19.43 there is a new configuration setting named RemoveZOrderSetF
 This property keep the order of the inherited controls used on visual classes using a numeric value like the Tabstop property, but this property is not shown to the user and sometimes their value is duplicated, causing that every time you save a visual class or form, some control(s) get their order swapped, so when reopening the visual class some objects that should appear on top are on botton and vice versa.
 
 '''''VFP ZOrder bug and fix:''' Sometimes you can see that some objects are reordered every time you save a visual form/class and regenerate the tx2 file. This is caused because in some situations VFP can loose the tracking to some ZOrders, and duplicate them. To '''fix''' this problem, you just need to open your visual form/class, reorder manually the offending objects to force VFP to assign a new ZOrder value and regenerate the tx2 file. You can see (only in the tx2 file or inside the vcx/vct) that the property is called ZOrderSet and have a repeated value before fixing it. Another solution, starting at v1.19.43, is using RemoveZOrderSetFromProps:1 in foxbin2prg.cfg file to remove this from the properties. A better solution is using this setting only in a specific directory used to fix this kind of problems. In any case, for this setting to work properly, you need to regenerate the binary''
+<br />
+<br />
+<br />
 
 == DBC ordered fields ==
 
 Starting from v1.19.42 the members of the DBC are ordered alphabetically, including fields of DBFs and Views, Connections, Tables, Views and Relations. All this to minimize the differences when diffing DBCs that have constant changes.
 
- <nowiki><FIELD_ORDER>
+ <FIELD_ORDER>
      depto 
-     /descrip 
- </FIELD_ORDER></nowiki>
+     descrip 
+ </FIELD_ORDER>
 
+<br />
+<br />
+<br />
 
 == PAM Section ==
 
 Ths section is generated for classes and forms, it is delimited with the &lt;DefinedPropArrayMethod&gt; tag, and have the definition of Properties, Arrays and Methods, with their comments, like this example:
 
-<nowiki>DEFINE CLASS c1 AS custom OLEPUBLIC        &amp;&amp; Description of "c1" class
-     *&lt;DefinedPropArrayMethod&gt;
-         *m: emptymethod_with_comments        &amp;&amp; This method have no code, just comments!
-         *m: mymethod        &amp;&amp; My Method
-         *p: prop1        &amp;&amp; My prop 1
+<pre>
+ DEFINE CLASS c1 AS custom OLEPUBLIC        && Description of "c1" class
+     *<DefinedPropArrayMethod>
+         *m: emptymethod_with_comments        && This method have no code, just comments!
+         *m: mymethod        && My Method
+         *p: prop1        && My prop 1
          *p: special_prop_with_cr
-         *p: special_prop_with_crlf        &amp;&amp; Should have CR LF
-         *a: array_1_d[1,0]        &amp;&amp; 1 dimension array (1)
-         *a: array_2_d[1,2]        &amp;&amp; 2 dimension array (1,2)
-         *p: _memberdata        &amp;&amp; XML Metadata for customizable properties
-     *&lt;/DefinedPropArrayMethod&gt;</nowiki>
+         *p: special_prop_with_crlf        && Should have CR LF
+         *a: array_1_d[1,0]        && 1 dimension array (1)
+         *a: array_2_d[1,2]        && 2 dimension array (1,2)
+         *p: _memberdata        && XML Metadata for customizable properties
+     *</DefinedPropArrayMethod>
+</pre>
 
 Starting from v1.19.21 arrays don't need to be preceded with "^" symbol, and methods don't need to be preceded with "*" symbol, whick makes this section more easy to maintain.
+<br />
+<br />
+<br />
 
 == Property Ordering ==
 
@@ -176,12 +195,18 @@ For these two cases, and starting from v1.19.22, I've created several props_* fi
 '''''Warning:''' These props_* files are necessary in the foxbin2prg install directory. It's recommended to use the EXE version that have all files included and is faster.''
 
 Several Unit Tests (in TESTS directory) are made to make the best effort to cover the most typical use cases. There is also an Excel spreedsheet with the compilation of properties of each class with the order that FoxPro uses internally, and a tab with the all-in-one order for the worst case.
+<br />
+<br />
+<br />
 
 == Timestamps and UniqueIDs ==
 
 Timestamp field are used in VFP to track changes with 3rd party tools and UniqueId is used to identify classes inside binaries, but, AFAIK, they are not used by VFP itself. There are 2 switches, enabled by default, that are used to clear this values (ClearUniqueId and NoTimestamps), so no differences are shown for this values constantly changing. 
 
 Starting from v1.19.23 this values are just cleared on tx2 files, and regenerated on the binaries, as well the sccdata field, because this way there are no differences when opening/closing certain files, as a PJX, which by default fill some of this fields even if no modifications are made, which causes that SCM tools detect those changes. Having them prefilled, then no changes are detected.
+<br />
+<br />
+<br />
 
 == DBF Data Export/Import for Diff/Merge ==
 
@@ -198,29 +223,32 @@ A much better option that join the best of the two worlds, available from v1.19.
 New foxbin2prg.cfg options for filtering tables from conversion using one or multiple combinations of filemasks.
 
 '''Syntax:'''
- DBF_Conversion_Included: &lt;filemask&gt;[ ,&lt;filemask&gt; [ , ... ] ] 
+ DBF_Conversion_Included: <filemask>[ ,<filemask> [ , ... ] ] 
 
- DBF_Conversion_Excluded: &lt;filemask&gt;[ ,&lt;filemask&gt; [ , ... ] ] 
+ DBF_Conversion_Excluded: <filemask>[ ,<filemask> [ , ... ] ] 
 
 Example of multiple file masks (separate with ","): 
 
  DBF_Conversion_Included: PET*.*, ??ME.DBF, ???.DBF, ?.* .
 
-'''New &lt;filename.dbf.cfg&gt; configuration options''' 
+'''New <nowiki><filename.dbf.cfg></nowiki> configuration options''' 
 
 These options can be used in any combination inside a dbf particular cfg file, if you create a text file using your dbf filename and adding ".cfg".
 
 '''Syntax for filename.dbf.cfg contents:''' 
 
- DBF_Conversion_Support: &lt;4 for export only or 8 for bidirectional support&gt; 
- DBF_Conversion_Order: &lt;C_Expression&gt; 
- DBF_Conversion_Condition: &lt;C_Expression&gt;
+ DBF_Conversion_Support: <4 for export only or 8 for bidirectional support> 
+ DBF_Conversion_Order: <C_Expression> 
+ DBF_Conversion_Condition: <C_Expression>
 
 '''Example: customers.dbf.cfg''' 
 
  DBF_Conversion_Support: 4 
  DBF_Conversion_Order: cust_no 
- DBF_Conversion_Condition: cust_no &gt; 10
+ DBF_Conversion_Condition: cust_no > 10
+<br />
+<br />
+<br />
 
 == DBF/DB2 Convertion Hooks ==
 
@@ -230,7 +258,8 @@ The main purpose of FoxBin2Prg is to be used for Diff and Merge with a SCM tool,
 
 This is a sample program:
 
- <nowiki>*-- DEMO HOOK FOR PROCESSING DBFs AND DB2
+<pre>
+ *-- DEMO HOOK FOR PROCESSING DBFs AND DB2
  LOCAL oFB AS 'c_foxbin2prg' OF 'c:\desa\foxbin2prg\foxbin2prg.prg'
  oFB = NEWOBJECT( 'c_foxbin2prg', 'c:\desa\foxbin2prg\foxbin2prg.prg' )
  oFB.DBF_Conversion_Support	= 2
@@ -246,7 +275,7 @@ This is a sample program:
     LPARAMETERS lnDataSessionID, tc_OutputFile, toTable
     MESSAGEBOX( 'Actual Datasession: '   TRANSFORM(SET("Datasession"))   CHR(13) ;
        'lnDataSessionID: '   TRANSFORM(lnDataSessionID) )
-    *-- You can fill the table &lt;tc_OutputFile&gt; here.
+    *-- You can fill the table <tc_OutputFile> here.
     INSERT INTO fb2p_dbf (nombre,edad,depto) VALUES ('Fer', 45, 'dpto')
  ENDPROC
  
@@ -258,7 +287,10 @@ This is a sample program:
      *-- You can export the data here.
      STRTOFILE( nombre   STR(edad,3)   depto, 'c:\temp\data.txt', 1)
  ENDPROC
- </nowiki>
+</pre>
+<br />
+<br />
+<br />
 
 == Language Support for messages ==
 
@@ -271,12 +303,18 @@ As for version v1.19.38 FoxBin2Prg messages are available natively on Spanish, E
 Just copy the english translation CASE in the final section in FoxBin2Prg.PRG to a new CASE with your country code and translate the messages (can be done in 20 minutes or less), and send it to me. I will include it in the next release ;-)
 
 '''''Note:''' .h language files are not supported anymore, and are now implemented inside foxbin2prg, in the C_LANG class at the end of the PRG''
+<br />
+<br />
+<br />
 
 == Multi-config (config per directory) ==
 
 Starting at version v1.19.25 FoxBin2Prg allow configuration per directory, overriding the main configuration of FoxBin2Prg directory. The override is by each setting, so you can reconfigure one or more settings and the remaining settings are inherited from main CFG.
 
 '''''New:''''' From v1.19.42 CFGs are inherited between directories from parent to child, so if you have all your developments under, let's say, c:\devs directory and subdirs, de CFG in c:\devs will be inherited on subdirs, and settings can be overriden one by one if you want to. This inheritance saves a lot of time and minimizes the CFGs needed :)
+<br />
+<br />
+<br />
 
 == File Capitalization ==
 
@@ -285,12 +323,18 @@ FoxBin2Prg takes care of file capitalization (their extension, specifically), us
 If you want a special capitalization (ie: capitalize the full name of the file), you can configure this behaviour in filename_caps.cfg configuration file, which includes syntax examples.
 
 File capitalization occurs when you convert a file, but in the case that the input file can't be converted, no message error is thrown (ie: when using the PRG version from VFP Command Line with the form to be converted opened)
+<br />
+<br />
+<br />
 
 == Conversion processes Logging ==
 
 If you want detailed process logging of FoxBin2Prg conversions, to see all internal processes, decisions and used optimizations, you can enable debugging using <u>debug:1</u> in foxbin2prg.cfg configuration file, and a full log is generated on FoxBin2Prg installation directory.
 
 Debug messages are translated ( 90% of debug messages), but capitalization process messages are not, and are available just in Spanish (-10% of debug messages).
+<br />
+<br />
+<br />
 
 == Create Class-Per-File ==
 
@@ -302,7 +346,7 @@ To configure this, you must first enable it in foxbin2prg.cfg file:
 
 In example, if you have a classlib "mylib.vcx" with 3 classes inside (cl_1, cl_2, cl_3) then this files are generated:
 
- mylib.vc2 =&gt; Header file, with all conforming classes annotated inside
+ mylib.vc2 => Header file, with all conforming classes annotated inside
  mylib.cl_1.vc2
  mylib.cl_2.vc2
  mylib.cl_3.vc2
@@ -315,14 +359,14 @@ To configure this, you must first enable it in foxbin2prg.cfg file:
 
 In example, if you have a classlib "mylib.vcx" with 3 classes inside (cl_1, cl_2, cl_3) then this files are generated:
 
- mylib.vc2 =&gt; Header file, with all conforming classes annotated inside
+ mylib.vc2 => Header file, with all conforming classes annotated inside
  mylib.custom.cl_1.vc2
  mylib.form.cl_2.vc2
  mylib.textbox.cl_3.vc2
 
 And if you convert mydbc DBC file to text:
 
- mydbc.dc2 =&gt; Header file, with all conforming members annotated inside
+ mydbc.dc2 => Header file, with all conforming members annotated inside
  mydbc.connection.cnx_oracle.dc2
  mydbc.table.customers.dc2
  mydbc.view.vw_products.dc2
@@ -334,6 +378,9 @@ And if you convert mydbc DBC file to text:
 '''''ClassPerFileCheck'''<nowiki>:</nowiki>'' Configuring this setting to 1 will check the inclusion of all file.class.tx2 files annotated on file.tx2 main file, otherwise no checking is made and when reconstructing the vcx/scx all files containing the file.class.ext naming will be included in the binary (useful when you want to add external classes to the library) |
 
 '''''Note:''' If you dont use the Redirect setting, an individual vcx/scx file will be generated. This can be useful if you want to divide a big library in smaller pieces''
+<br />
+<br />
+<br />
 
 == FoxBin2Prg API ==
 
@@ -347,49 +394,50 @@ You can also get an Exception reference in case of errors, passing extra paramet
 
 First you instantiate foxbin2prg as object, using this syntax:
 
-<nowiki>
- LOCAL loCnv AS c_foxbin2prg OF "&lt;Path&gt;\FOXBIN2PRG.PRG"  &amp;&amp; For Intellisense
- SET PROCEDURE TO "&lt;Path&gt;\FOXBIN2PRG.EXE"
+<pre>
+ LOCAL loCnv AS c_foxbin2prg OF "<Path>\FOXBIN2PRG.PRG"  && For Intellisense
+ SET PROCEDURE TO "<Path>\FOXBIN2PRG.EXE"
  loCnv = CREATEOBJECT("c_foxbin2prg")
-</nowiki>
+</pre>
 
 Now some examples:
 
 Convert a file.vcx to text:
 
- loCnv.execute( "&lt;Path&gt;\file.vcx" )
+ loCnv.execute( "<Path>\file.vcx" )
 
 Regenerate the binary classlib from the text file.vc2:
 
- loCnv.execute( "&lt;Path&gt;\file.vc2" )
+ loCnv.execute( "<Path>\file.vc2" )
 
 Convert all files of a project.pjx to text:
 
- loCnv.execute( "&lt;Path&gt;\project.pjx", "*" )
+ loCnv.execute( "<Path>\project.pjx", "*" )
 
 Return a laProc array of processed forms '''''after''''' processing a project:
 
-<nowiki>
-DIMENSION laProcs(1,6)
-lnErr = loCnv.execute("C:\DESA\foxbin2prg\TESTS\DATOS_TEST\fb2p_test.pjx", "*", "", "", "1", "0", "1")
-lnCnt = loCnv.get_Processed(@laProcs, "*.scx")
-</nowiki>
+<pre>
+ DIMENSION laProcs(1,6)
+ lnErr = loCnv.execute("C:\DESA\foxbin2prg\TESTS\DATOS_TEST\fb2p_test.pjx", "*", "", "", "1", "0", "1")
+ lnCnt = loCnv.get_Processed(@laProcs, "*.scx")
+</pre>
 
 Return a laProc array of processed classlibs '''''before''''' processing a project (almost no file processing here, just minimal header reading):
 
-<nowiki>
-DIMENSION aProcs(1,6)
-loCnv.l_ProcessFiles = .F.
-lnErr = loCnv.execute("C:\DESA\foxbin2prg\TESTS\DATOS_TEST\fb2p_test.pjx", "*", "", "", "1", "0", "1")
-lnCnt = loCnv.get_Processed(@aProcs, "*.vcx")
-</nowiki>
+<pre>
+ DIMENSION aProcs(1,6)
+ loCnv.l_ProcessFiles = .F.
+ lnErr = loCnv.execute("C:\DESA\foxbin2prg\TESTS\DATOS_TEST\fb2p_test.pjx", "*", "", "", "1", "0", "1")
+ lnCnt = loCnv.get_Processed(@aProcs, "*.vcx")
+</pre>
 
 Check if a file has support for converting to text:
 
-<nowiki>loCnv.evaluateConfiguration( '', '', '', '', '', '', '', '', &lt;Path&gt;, 'D' )
- ? loCnv.hasSupport_Bin2Prg("&lt;Path&gt;\file.vcx")
- ? loCnv.hasSupport_Bin2Prg("&lt;Path&gt;\file.ppt")
- </nowiki>
+<pre>
+ loCnv.evaluateConfiguration( '', '', '', '', '', '', '', '', <Path>, 'D' )
+ ? loCnv.hasSupport_Bin2Prg("<Path>\file.vcx")
+ ? loCnv.hasSupport_Bin2Prg("<Path>\file.ppt")
+</pre>
 
 '''''Note:''' If you query for support in different subdirectories, then you need to call evaluateConfiguration() method for refreshing the CFG info that is used by those methods.''
 
@@ -397,7 +445,7 @@ Clear the cache of processed files for allowing reprocessing a file:
 
 
 
-loCnv.clearProcessedFiles()
+ loCnv.clearProcessedFiles()
 
 
 
@@ -405,7 +453,7 @@ Get a CFG object with the settings that will be applied to a directory
 
 
 
-oCFG = loCnv.get_DirSettings( "c:\developments\projects\myproj_1" )
+ oCFG = loCnv.get_DirSettings( "c:\developments\projects\myproj_1" )
  ? oCFG.n_UseClassPerFile
  ? oCFG.DBF_Conversion_Support
 
@@ -419,15 +467,18 @@ Check if a file was processed:
 
 Get the internal FoxBin2Prg's Project project of a given PJX and return an array with existence of files on disk:
 
-<nowiki>
-STORE null TO oMod, oEx
-DIMENSION aFiles(1,2) &amp;&amp; col.1=Name, col.2=File exist on disk
-loCnv.loadModule("c:\developments\projects\myfile.pjx", @oMod, @oEx, .F. )
-nFilesNotFound = oMod.getFilesNotFound(@aFiles)
-FOR I = 1 TO oMod.Count &amp;&amp; oMod.Count is the total count of files in the PJX
+<pre>
+ STORE null TO oMod, oEx
+ DIMENSION aFiles(1,2) && col.1=Name, col.2=File exist on disk
+ loCnv.loadModule("c:\developments\projects\myfile.pjx", @oMod, @oEx, .F. )
+ nFilesNotFound = oMod.getFilesNotFound(@aFiles)
+ FOR I = 1 TO oMod.Count && oMod.Count is the total count of files in the PJX
     ? aFiles(1,2), aFiles(1,1)
-ENDFOR
-</nowiki>
+ ENDFOR
+</pre>
+<br />
+<br />
+<br />
 
 This is a list of available methods and properties:
 
@@ -492,12 +543,11 @@ This is a list of available methods and properties:
 | loCnv.wasProcessed( cFile )
 | Returns .T. if the fullpath-file was processed, searching in the internal cache
 |}
-
-
+<br />
+<br />
+<br />
 
 This is the translation table of old method names up to v1.19.41 and the new names:
-
-
 
 {|
 ! Old name
@@ -521,21 +571,23 @@ This is the translation table of old method names up to v1.19.41 and the new nam
 | descargar_frm_avance
 | unloadProgressbarForm
 |}
-
-
+<br />
+<br />
+<br />
 
 '''''Note:''' Any method or property not documented in this help, could be renamed, changed or deleted, so please, do not use it''
-
-
+<br />
+<br />
+<br />
 
 == Log to StdOut ==
 
 When running from a DOS window, you can get the output to console (same order as array obtained with get_Processed method, except that element 1 [filename] is shown last):
 
-'''C:\DESA\foxbin2prg&gt;foxbin2prg.exe "tests\datos_test\fb2p_dbc.dbc" | find /V ""'''
+'''C:\DESA\foxbin2prg>foxbin2prg.exe "tests\datos_test\fb2p_dbc.dbc" | find /V ""'''
 
 
-<nowiki>
+<pre>
 I,P1,E0,S1,X0,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.dbc
 O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.dc2
 O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.connection.remote_connection_dbf.dc2
@@ -548,23 +600,32 @@ O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_local_encuest
 O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_ora_convenios.dc2
 O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_ora_dual.dc2
 O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.database.storedproceduressource.dc2
-</nowiki>
+</pre>
 
 The last line means:
 
 Output file ('''O'''), Processed ('''P1'''), Without Errors ('''E0'''), Supported ('''S1'''), Not Extended file ('''X0''') and the Full path filename
+<br />
+<br />
+<br />
 
 = How to use with a SCM tool =
 
 ----
 
 Here we need to identify 2 distinct operations: checkin because a binary modification with the IDE and checkin because a merge operation.
+<br />
+<br />
+<br />
 
 == Checkin because a binary modification within the IDE ==
 
 When you work with the VFP 9 IDE, you modify the binary files (forms, classlib and the like), then you checkin your modifications, but before doing this you regenerate the tx2 files <u>just for the changed binaries</u>, and once you have all the boundles of bins/tx2, you checkin them.
 
 '''''Note:''' If any binary doesn't have the corresponding tx2 file, it can be because it is in use (close opened bin and clear all at VFP command window), or because you really haven't made any changes to the code, in which case you should undo the changes to the binaries that don't have their tx2 files using the "undo" option for these files of your SCM tool.''
+<br />
+<br />
+<br />
 
 == Checkin because a merge operation ==
 
