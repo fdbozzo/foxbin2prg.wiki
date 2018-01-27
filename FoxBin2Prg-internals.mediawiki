@@ -137,12 +137,10 @@ This property keep the order of the inherited controls used on visual classes us
 
 Starting from v1.19.42 the members of the DBC are ordered alphabetically, including fields of DBFs and Views, Connections, Tables, Views and Relations. All this to minimize the differences when diffing DBCs that have constant changes.
 
-<pre>
- <FIELD_ORDER>
-     depto
-     descrip
- </FIELD_ORDER>
-</pre>
+ <nowiki><FIELD_ORDER>
+     depto 
+     /descrip 
+ </FIELD_ORDER></nowiki>
 
 
 == PAM Section ==
