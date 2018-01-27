@@ -107,16 +107,19 @@ In TX2 files and starting from v1.19.12, the ZOrder, that determines the order o
 
 TX2 files keep lists of objects and their metadata in a special OBJECTDATA tag, in which the order of the list is the ZOrder of the object, like this example:
 
-<nowiki>DEFINE CLASS cnt_controls AS container 		&amp;&amp; "cnt_controls" class description
-  	*&lt; CLASSDATA: Baseclass="container" Timestamp="" Scale="Pixels" Uniqueid="" /&gt;
+<pre>
+DEFINE CLASS cnt_controls AS container 		&& "cnt_controls" class description
+  	*< CLASSDATA: Baseclass="container" Timestamp="" Scale="Pixels" Uniqueid="" />
  
  	*-- OBJECTDATA items order determines ZOrder
- 	*&lt; OBJECTDATA: ObjPath="Check2" UniqueID="" Timestamp="" /&gt;
- 	*&lt; OBJECTDATA: ObjPath="Check4" UniqueID="" Timestamp="" /&gt;
- 	*&lt; OBJECTDATA: ObjPath="Label_h" UniqueID="" Timestamp="" /&gt;
- 	*&lt; OBJECTDATA: ObjPath="Textbox_h" UniqueID="" Timestamp="" /&gt;
- 	*&lt; OBJECTDATA: ObjPath="Check1" UniqueID="" Timestamp="" /&gt;
- 	*&lt; OBJECTDATA: ObjPath="Check3" UniqueID="" Timestamp="" /&gt;</nowiki>
+ 	*< OBJECTDATA: ObjPath="Check2" UniqueID="" Timestamp="" />
+ 	*< OBJECTDATA: ObjPath="Check4" UniqueID="" Timestamp="" />
+ 	*< OBJECTDATA: ObjPath="Label_h" UniqueID="" Timestamp="" />
+ 	*< OBJECTDATA: ObjPath="Textbox_h" UniqueID="" Timestamp="" />
+ 	*< OBJECTDATA: ObjPath="Check1" UniqueID="" Timestamp="" />
+ 	*< OBJECTDATA: ObjPath="Check3" UniqueID="" Timestamp="" />
+</pre>
+
 
 This way, you can rearrange the items to alter their ZOrder, and this does auto-renumbering when regenerating binaries.
 
@@ -134,11 +137,12 @@ This property keep the order of the inherited controls used on visual classes us
 
 Starting from v1.19.42 the members of the DBC are ordered alphabetically, including fields of DBFs and Views, Connections, Tables, Views and Relations. All this to minimize the differences when diffing DBCs that have constant changes.
 
- &lt;FIELD_ORDER&gt;
+<pre>
+ <FIELD_ORDER>
      depto
      descrip
- &lt;/FIELD_ORDER&gt;
-
+ </FIELD_ORDER>
+</pre>
 
 
 == PAM Section ==
