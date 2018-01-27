@@ -1,33 +1,33 @@
 **Using the "PRG" version:**
 
-`DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\file.scx"`       Generates the Text version
+`DO FOXBIN2PRG.PRG WITH "<path>\file.scx"`       Generates the Text version
 
-`DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\file.sc2"`       Regenerates the Binary version
+`DO FOXBIN2PRG.PRG WITH "<path>\file.sc2"`       Regenerates the Binary version
 
-`DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\proj.pjx", "*"`  Generates the Text files for all the files in the PJX, including the PJX
+`DO FOXBIN2PRG.PRG WITH "<path>\proj.pjx", "*"`  Generates the Text files for all the files in the PJX, including the PJX
 
-`DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\proj.pj2", "*"`  Regenerates the Binary files for all the files in the PJ2
+`DO FOXBIN2PRG.PRG WITH "<path>\proj.pj2", "*"`  Regenerates the Binary files for all the files in the PJ2
 
-`DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\proj.pjx", "*-"` Generates the Text files for all the files in the PJX, excluding the PJX
+`DO FOXBIN2PRG.PRG WITH "<path>\proj.pjx", "*-"` Generates the Text files for all the files in the PJX, excluding the PJX
 
-`DO FOXBIN2PRG.PRG WITH "&lt;path&gt;\file.vcx::cus_client"` Regenerates only the Text version of the individual class cus_client of file.vcx (with UseClassPerFile:1 or 2)
+`DO FOXBIN2PRG.PRG WITH "<path>\file.vcx::cus_client"` Regenerates only the Text version of the individual class cus_client of file.vcx (with UseClassPerFile:1 or 2)
 
 **Using the "Object" version:**
 
 ### Instancing directly from the EXE (fastest way, only EXE needed)
 
     LOCAL loCnv AS c_foxbin2prg OF "FOXBIN2PRG.PRG"
-    SET PROCEDURE TO "&lt;Path&gt;\FOXBIN2PRG.EXE"
+    SET PROCEDURE TO "<Path>\FOXBIN2PRG.EXE"
     loCnv = CREATEOBJECT("c_foxbin2prg")
-    loCnv.execute( &lt;params&gt; )
+    loCnv.execute( <params> )
 
 -or this way also-
 
 ### Instancing from the PRG (you also need various files, like the 27 props*.txt)
 
     LOCAL loCnv AS c_foxbin2prg OF "FOXBIN2PRG.PRG"
-    loCnv = NEWOBJECT("c_foxbin2prg", "&lt;Path&gt;\FOXBIN2PRG.PRG")
-    loCnv.execute( &lt;params&gt; )
+    loCnv = NEWOBJECT("c_foxbin2prg", "<Path>\FOXBIN2PRG.PRG")
+    loCnv.execute( <params> )
 
 **Syntax:**  
 
