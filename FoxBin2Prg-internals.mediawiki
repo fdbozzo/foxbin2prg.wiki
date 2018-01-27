@@ -588,19 +588,20 @@ When running from a DOS window, you can get the output to console (same order as
 
 
 <pre>
-I,P1,E0,S1,X0,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.dbc
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.connection.remote_connection_dbf.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.connection.remote_connection_oracle.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.table.fb2p_depto.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.table.nombrelargodeldbf.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.rv_db_debug_setup.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vista_local.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_local_encuestas.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_ora_convenios.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_ora_dual.dc2
-O,P1,E0,S1,X1,c:\desa\foxbin2prg\tests\datos_test\fb2p_dbc.database.storedproceduressource.dc2
+ I,P1,E0,S1,X0,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.dbc
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.connection.remote_connection_dbf.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.connection.remote_connection_oracle.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.table.fb2p_depto.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.table.nombrelargodeldbf.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.rv_db_debug_setup.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vista_local.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_local_encuestas.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_ora_convenios.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.view.vw_ora_dual.dc2
+ O,P1,E0,S1,X1,\desa\foxbin2prg\tests\datos_test\fb2p_dbc.database.storedproceduressource.dc2
 </pre>
+
 
 The last line means:
 
