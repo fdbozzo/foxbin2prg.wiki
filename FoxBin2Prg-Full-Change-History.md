@@ -1,5 +1,3 @@
-# FoxBin2Prg Full Change History
-
 This page is not only to get the history of the changes, but to keep a permanent list of people that have contributed to enhance FoxBin2Prg and that I feel as part of the ADN of this tool.
 
 It's my way of thanking them for their contribution.
