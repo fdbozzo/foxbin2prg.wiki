@@ -9,23 +9,23 @@ _**Note:** you can click on the version number for downloading this version from
 | 2018/03/16 | FDBOZZO | v1.19.51 | - Add LOG info about config.fpw used and CodePage |
 | | | | - Enhanced HELP dialog info when running FoxBin2Prg with double-click |
 | | | | - **Feature**: FKY file structure support (MACRO exporting to text fk2) |
-| 2018/03/15 | FDBOZZO | v1.19.50.3 | - **Bug Fix**: When adding some non-VFP text files like html,css,etc, in the text section of the project, FoxBin2Prg does not keep this selection when regenerating the PJX, leaving them in the files section (Darko Kezic) |
-| 2018/03/13 | FDBOZZO | v1.19.50.2 | - **Bug Fix**: Regenerating pjm,"*" when CFG's extension:pj2=pjm does not regenerate all pjx included files (Darko Kezic) |
-| 2018/03/12 | FDBOZZO | v1.19.50.1 | - **Bug Fix**: When using the CFG configuration "extension: pj2=pjm" treat the pjm as pj2 and not as SourceSafe-compatible pjm (Darko Kezic) |
-| 2018/03/06 | FDBOZZO | v1.19.50 | - Added a new CFG "BodyDevInfo" switch to control the DevInfo body data of PJX. It is disabled by default because DevInfo normally have compiled data that can be regenerated and causes many differences on source control tools |
+| 2018/03/15 | FDBOZZO | [v1.19.50.3](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.50.3) | - **Bug Fix**: When adding some non-VFP text files like html,css,etc, in the text section of the project, FoxBin2Prg does not keep this selection when regenerating the PJX, leaving them in the files section (Darko Kezic) |
+| 2018/03/13 | FDBOZZO | [v1.19.50.2](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.50.2) | - **Bug Fix**: Regenerating pjm,"*" when CFG's extension:pj2=pjm does not regenerate all pjx included files (Darko Kezic) |
+| 2018/03/12 | FDBOZZO | [v1.19.50.1](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.50.1) | - **Bug Fix**: When using the CFG configuration "extension: pj2=pjm" treat the pjm as pj2 and not as SourceSafe-compatible pjm (Darko Kezic) |
+| 2018/03/06 | FDBOZZO | [v1.19.50](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.50) | - Added a new CFG "BodyDevInfo" switch to control the DevInfo body data of PJX. It is disabled by default because DevInfo normally have compiled data that can be regenerated and causes many differences on source control tools |
 | | | | - New PRG_Compat_Level CFG value to make generated SC2/VC2 code more PRG compatible |
 | | | | - Bug Fix: PJX homedir related fields do not always are sincronized |
 | | | | - Workaround to export DBF metadata without the security part of the DBC blocking it, when DBCEvents are enabled. |
-| 2018/02/03 | FDBOZZO | v1.19.49.8 | - **Bug Fix**: When converting a VCX corrupted with duplicated objects to text, "The specified key already exists" error is thrown (Kirides) |
-| 2018/01/11 | FDBOZZO | v1.19.49.7 | - **Bug Fix**: When converting a DBF an error is thrown if there is a field called X or I (Francisco Prieto) |
-| 2018/01/04 | FDBOZZO | v1.19.49.6 | - **BugFix vcx/scx**: FoxBin2Prg should ignore the records that VFP Designer ignores (Doug Hennig / https://github.com/fdbozzo/foxbin2prg/issues/15) |
+| 2018/02/03 | FDBOZZO | [v1.19.49.8](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.8) | - **Bug Fix**: When converting a VCX corrupted with duplicated objects to text, "The specified key already exists" error is thrown (Kirides) |
+| 2018/01/11 | FDBOZZO | [v1.19.49.7](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.7) | - **Bug Fix**: When converting a DBF an error is thrown if there is a field called X or I (Francisco Prieto) |
+| 2018/01/04 | FDBOZZO | [v1.19.49.6](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.6) | - **BugFix vcx/scx**: FoxBin2Prg should ignore the records that VFP Designer ignores (Doug Hennig / https://github.com/fdbozzo/foxbin2prg/issues/15) |
 | | | | - **BugFix vcx/scx**: FoxBin2Prg encodes MemberData property with CR/LF, which can cause "property '_memberdata' value is too long" error (Doug Hennig / https://github.com/fdbozzo/foxbin2prg/issues/16) |
-| 2017/12/20 | FDBOZZO | v1.19.49.5 | - **BugFix DBF**: When FoxBin2PRG converts a DB2 file to a DBF file and imports the data (using DBF_Conversion_Support = 8), tabs at the start of lines in memo fields are lost (Doug Hennig / https://github.com/fdbozzo/foxbin2prg/issues/13) |
-| 2017/12/04 | FDBOZZO | v1.19.49.4 | - **Bug Fix VCX**: When using ClassPerFile in API Mode and importing single classes, sometimes their names get unquoted, throwing errors / Reported by Lutz Scheffler (https://github.com/fdbozzo/foxbin2prg/issues/11) |
-| 2017/12/03 | FDBOZZO | v1.19.49.3 | - **Bug Fix**: "Double" field types are explicitly defined with 0 decimals when no decimals are defined (Jerry Stager) |
-| 2017/12/03 | FDBOZZO | v1.19.49.2 | - **Bug Fix**: ClassPerFile export didn't work correctly starting from v1.19.49 / Reported by Lutz Scheffler (https://github.com/fdbozzo/foxbin2prg/issues/9) |
-| 2017/06/25 | FDBOZZO | v1.19.49.1 | - **Bug Fix**: DEVINFO field is only used when doing PJX conversions. On other files throw errors |
-| 2017/04/26 | FDBOZZO | v1.19.49 | - Replace Scripting.FileSystemObject MoveFile with Win32API equivalent |
+| 2017/12/20 | FDBOZZO | [v1.19.49.5](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.5) | - **BugFix DBF**: When FoxBin2PRG converts a DB2 file to a DBF file and imports the data (using DBF_Conversion_Support = 8), tabs at the start of lines in memo fields are lost (Doug Hennig / https://github.com/fdbozzo/foxbin2prg/issues/13) |
+| 2017/12/04 | FDBOZZO | [v1.19.49.4](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.4) | - **Bug Fix VCX**: When using ClassPerFile in API Mode and importing single classes, sometimes their names get unquoted, throwing errors / Reported by Lutz Scheffler (https://github.com/fdbozzo/foxbin2prg/issues/11) |
+| 2017/12/03 | FDBOZZO | [v1.19.49.3](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.3) | - **Bug Fix**: "Double" field types are explicitly defined with 0 decimals when no decimals are defined (Jerry Stager) |
+| 2017/12/03 | FDBOZZO | [v1.19.49.2](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.2) | - **Bug Fix**: ClassPerFile export didn't work correctly starting from v1.19.49 / Reported by Lutz Scheffler (https://github.com/fdbozzo/foxbin2prg/issues/9) |
+| 2017/06/25 | FDBOZZO | [v1.19.49.1](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.1) | - **Bug Fix**: DEVINFO field is only used when doing PJX conversions. On other files throw errors |
+| 2017/04/26 | FDBOZZO | [v1.19.49](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49) | - Replace Scripting.FileSystemObject MoveFile with Win32API equivalent |
 | | | | - Added support for using temporal CFG file for low-level API operations |
 | | | | - **Bug Fix**: Single-class export with "classlib.vcx::classname" syntax did not export (Lutz Scheffler) |
 | | | | - Added single-class import support ("library.vcx::classname::import") |
@@ -35,7 +35,7 @@ _**Note:** you can click on the version number for downloading this version from
 | | | | - sys(2023) secure temp: When sys(2023) points to "program files", then getenv("temp") is used |
 | | | | - Add more options to config.fpw to minimize interference from existent configs |
 | | | | - **Feature**: Save the contents of User field (Doug Hennig). Note: DevInfo is already supported |
-| 2016/07/24 | FDBOZZO | v1.19.48 | - **Bug Fix**: ControlSource of OLE Objects containing quotes are not well regenerated from FR2 (Nathan Brown) |
+| 2016/07/24 | FDBOZZO | [v1.19.48](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.48) | - **Bug Fix**: ControlSource of OLE Objects containing quotes are not well regenerated from FR2 (Nathan Brown) |
 | | FDBOZZO | Preview-5 | - **Bug Fix**: When a binary is regenerated from a PJ2 file containing files with parenthesis and spaces, the error "Error 36, Command contains unrecognized phrase/keyword" occurs (Nathan Brown) |
 | | FDBOZZO | Preview-4 | - **Defect Fix**: When fixing the multi-line memo bug, introduced a new defect on which a single-line memo is not decoded correctly (Nathan Brown)  |
 | | FDBOZZO | Preview-3 | - **Bug Fix**: Bug Fix db2: When reading a miltuline-memo with old db2 data, an index out of range error occurs  |
@@ -43,7 +43,7 @@ _**Note:** you can click on the version number for downloading this version from
 || FDBOZZO | Preview-2 | - **Bug Fix**: DBF conversion restrictions are not always respected when using particular CFGs for DBFs (Nathan Brown)  |
 || AndyGK63 | Preview-1 | - **Bug Fix**: Error message 'variable tcOutputFile not found' (german version) (Andy Kasper)  |
 || AndyGK63 || - **Bug Fix**: Menu location 'Before' always changed to 'after' when convert (Andy Kasper)  |
-| 2016/06/09 | FDBOZZO | v1.19.47 | - **Bug Fix**: Added multi-line support for memo data when importing/exporting  |
+| 2016/06/09 | FDBOZZO | [v1.19.47](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.47) | - **Bug Fix**: Added multi-line support for memo data when importing/exporting  |
 || FDBOZZO || - **Feature**: Added support for appending data from DB2 to DBF with the new value DBFConversionSupport=8. All datatypes except General. (Walter Nicholls)  |
 || DougHennig || - **Bug Fix**: Added variable declaration in vbs scripy (Doug Hennig)  |
 || DougHennig || - **Bug Fix**: Fixed incorrectly named variable in vbs script (Doug Hennig)  |
@@ -51,7 +51,7 @@ _**Note:** you can click on the version number for downloading this version from
 || DougHennig || - **Enhancement**: Put double quotes around path in case in contains single quote in vbs scripts (Doug Hennig)  |
 || FDBOZZO || - **Bug Fix**: Added "+16" to Debug flags to maintain internal defaults to not generate timestamps on xx2 files in vbs scripts  |
 || FDBOZZO || - **Bug Fix**: When a filename "\*" is specified with a type "\*", an automatic regeneration of all binary files is made from text files (Alejandro Sosa)  |
-| 2016/02/07 | FDBOZZO | v1.19.46 | - **Bug Fix**: set\_UserValue() method causes error when trying to get information about another error and the VFP binary table can not be opened (ie, because corrupted memo)  |
+| 2016/02/07 | FDBOZZO | [v1.19.46](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.46) | - **Bug Fix**: set\_UserValue() method causes error when trying to get information about another error and the VFP binary table can not be opened (ie, because corrupted memo)  |
 |||| - **Feature**: Added internal support for querying directory cfg information, with a new optional parameter, for API methods that require it (ie: get\_Ext2FromExt, hasSupport\*)  |
 |||| - **Feature**: Convert FUNCTION to PROCEDURE for maintaining compatibility with the way that VFP save methods on binaries  |
 |||| - **New fb2p\_diff.exe**: Allow a quick Diff of VFP9 binaries, for those that don't need converting to text manually  |
@@ -66,16 +66,16 @@ _**Note:** you can click on the version number for downloading this version from
 |||| - **Bug Fix Pj2**: An error is thrown when regenerating a PJX from a PJ2 when some file have parenthesis in it's name (EddieC)  |
 |||| - **Feature (dbf)**: New ExcludeDBFAutoincNextval parameter for minimizing DB2 differences (edyshor)  |
 |||| - **Bug Fix**: When processing a file on root dir, a 2062 error occurs (Aurélien Dellieux)  |
-| 2015/06/21 | FDBOZZO | v1.19.45 | - **Bug Fix mnx**: When a menu that uses single quotes or an expression in the option's MESSAGE is exported to text, when regenerating the menu from the text there are parts of the message that are cut off (Mike Potjer)  |
+| 2015/06/21 | FDBOZZO | [v1.19.45](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.45) | - **Bug Fix mnx**: When a menu that uses single quotes or an expression in the option's MESSAGE is exported to text, when regenerating the menu from the text there are parts of the message that are cut off (Mike Potjer)  |
 |||| - **Bug Fix**: When processing multiple PJ2 files, an error "variable llError not defined" can occur (Lutz Scheffler)  |
 |||| - **Bug Fix pjx/pj2**: PJX/PJ2 projects that references files from other disk units throw errors for those files when processing with "\*" or "\*-" options (Matt Slay)  |
 |||| - **Bug Fix**: When processing multiple-files, sometimes encountered errores are not reported  |
 |||| - **Feature (API-PJX)**: New loadModule() method that returns the internal FoxBin2Prg Project object when the full name of an existent project file is specified  |
 |||| - **Feature (API-PJX)**: New getFilesNotFound() method for the FoxBin2Prg's Project object, that returns the count of files referenced in the project that are not found on disk and an array with all the existence state of each file  |
-| 2015/05/31 | FDBOZZO | v1.19.44 | - **Bug Fix**: In certain PCs FoxBin2Prg does not return error codes when called from an external program, so another terminating method is implemented (Ralf Wagner)  |
+| 2015/05/31 | FDBOZZO | [v1.19.44](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.44) | - **Bug Fix**: In certain PCs FoxBin2Prg does not return error codes when called from an external program, so another terminating method is implemented (Ralf Wagner)  |
 |||| - **Feature**: Allow exporting DBF data when using DBF\_Conversion\_Support:1 and optional individual CFG files  |
 |||| - **Bug Fix**: A previous bug fix on cascading errors management caused reseting the error status, making that sometimes errors don't get reported  |
-| 2015/05/10 | FDBOZZO | v1.19.43 | - **Feature**: Added new CFG setting "RemoveZOrderSetFromProps" for removing ZOrderSet property when you want to maintain the original class ZOrder always, avoid unnecesary differences and fix some visual on top/on bottom control problems (Ryan Harris)  |
+| 2015/05/10 | FDBOZZO | [v1.19.43](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.43) | - **Feature**: Added new CFG setting "RemoveZOrderSetFromProps" for removing ZOrderSet property when you want to maintain the original class ZOrder always, avoid unnecesary differences and fix some visual on top/on bottom control problems (Ryan Harris)  |
 |||| - **Feature**: Do not allow progressbar window become the default output window of ? command (Lutz Scheffler)  |
 |||| - **Bug Fix**: Fixed VFP9 SP1 validation message  |
 |||| - **Bug Fix**: FoxBin2Prg PRG2BIN does not return error codes (Ralf Wagner)  |
