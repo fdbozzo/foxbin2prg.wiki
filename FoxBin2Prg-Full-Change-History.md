@@ -6,6 +6,35 @@ _**Note:** you can click on the version number for downloading this version from
 
 | Rel.Date | Developer | Version | Details |
 |----------|-----------|---------|---------|
+| 2018/03/16 | FDBOZZO | v1.19.51 | - Add LOG info about config.fpw used and CodePage |
+| | | | - Enhanced HELP dialog info when running FoxBin2Prg with double-click |
+| | | | - Feature: FKY file structure support (MACRO exporting to text fk2) |
+| 2018/03/15 | FDBOZZO | v1.19.50.3 | - **Bug Fix**: When adding some non-VFP text files like html,css,etc, in the text section of the project, FoxBin2Prg does not keep this selection when regenerating the PJX, leaving them in the files section (Darko Kezic) |
+| 2018/03/13 | FDBOZZO | v1.19.50.2 | - **Bug Fix**: Regenerating pjm,"*" when CFG's extension:pj2=pjm does not regenerate all pjx included files (Darko Kezic) |
+| 2018/03/12 | FDBOZZO | v1.19.50.1 | - **Bug Fix**: When using the CFG configuration "extension: pj2=pjm" treat the pjm as pj2 and not as SourceSafe-compatible pjm (Darko Kezic) |
+| 2018/03/06 | FDBOZZO | v1.19.50 | - Added a new CFG "BodyDevInfo" switch to control the DevInfo body data of PJX. It is disabled by default because DevInfo normally have compiled data that can be regenerated and causes many differences on source control tools |
+| | | | - New PRG_Compat_Level CFG value to make generated SC2/VC2 code more PRG compatible |
+| | | | - Bug Fix: PJX homedir related fields do not always are sincronized |
+| | | | - Workaround to export DBF metadata without the security part of the DBC blocking it, when DBCEvents are enabled. |
+| 2018/02/03 | FDBOZZO | v1.19.49.8 | - **Bug Fix**: When converting a VCX corrupted with duplicated objects to text, "The specified key already exists" error is thrown (Kirides) |
+| 2018/01/11 | FDBOZZO | v1.19.49.7 | - **Bug Fix**: When converting a DBF an error is thrown if there is a field called X or I (Francisco Prieto) |
+| 2018/01/04 | FDBOZZO | v1.19.49.6 | - **BugFix vcx/scx**: FoxBin2Prg should ignore the records that VFP Designer ignores (Doug Hennig / https://github.com/fdbozzo/foxbin2prg/issues/15) |
+| | | | - **BugFix vcx/scx**: FoxBin2Prg encodes MemberData property with CR/LF, which can cause "property '_memberdata' value is too long" error (Doug Hennig / https://github.com/fdbozzo/foxbin2prg/issues/16) |
+| 2017/12/20 | FDBOZZO | v1.19.49.5 | - **BugFix DBF**: When FoxBin2PRG converts a DB2 file to a DBF file and imports the data (using DBF_Conversion_Support = 8), tabs at the start of lines in memo fields are lost (Doug Hennig / https://github.com/fdbozzo/foxbin2prg/issues/13) |
+| 2017/12/04 | FDBOZZO | v1.19.49.4 | - **Bug Fix VCX**: When using ClassPerFile in API Mode and importing single classes, sometimes their names get unquoted, throwing errors / Reported by Lutz Scheffler (https://github.com/fdbozzo/foxbin2prg/issues/11) |
+| 2017/12/03 | FDBOZZO | v1.19.49.3 | - **Bug Fix**: "Double" field types are explicitly defined with 0 decimals when no decimals are defined (Jerry Stager) |
+| 2017/12/03 | FDBOZZO | v1.19.49.2 | - **Bug Fix**: ClassPerFile export didn't work correctly starting from v1.19.49 / Reported by Lutz Scheffler (https://github.com/fdbozzo/foxbin2prg/issues/9) |
+| 2017/06/25 | FDBOZZO | v1.19.49.1 | - **Bug Fix**: DEVINFO field is only used when doing PJX conversions. On other files throw errors |
+| 2017/04/26 | FDBOZZO | v1.19.49 | - Replace Scripting.FileSystemObject MoveFile with Win32API equivalent |
+| | | | - Added support for using temporal CFG file for low-level API operations |
+| | | | - **Bug Fix**: Single-class export with "classlib.vcx::classname" syntax did not export (Lutz Scheffler) |
+| | | | - Added single-class import support ("library.vcx::classname::import") |
+| | | | - Added new single-class export syntax ("library.vcx::classname::export") |
+| | | | - Both single-class syntaxes doesn't require a CFG configuration |
+| | | | - **Bug Fix**: Partially corrupted frx/lbx info generated when using "&&" string inside field expressions (Alejandro A Sosa) |
+| | | | - sys(2023) secure temp: When sys(2023) points to "program files", then getenv("temp") is used |
+| | | | - Add more options to config.fpw to minimize interference from existent configs |
+| | | | - **Feature**: Save the contents of User field (Doug Hennig). Note: DevInfo is already supported |
 | 2016/07/24 | FDBOZZO | v1.19.48 | - **Bug Fix**: ControlSource of OLE Objects containing quotes are not well regenerated from FR2 (Nathan Brown) |
 | | FDBOZZO | Preview-5 | - **Bug Fix**: When a binary is regenerated from a PJ2 file containing files with parenthesis and spaces, the error "Error 36, Command contains unrecognized phrase/keyword" occurs (Nathan Brown) |
 | | FDBOZZO | Preview-4 | - **Defect Fix**: When fixing the multi-line memo bug, introduced a new defect on which a single-line memo is not decoded correctly (Nathan Brown)  |
