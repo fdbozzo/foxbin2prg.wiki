@@ -6,9 +6,10 @@ _**Note:** you can click on the version number for downloading this version from
 
 | Rel.Date | Developer | Version | Details |
 |----------|-----------|---------|---------|
-| 2018/03/16 | FDBOZZO | v1.19.51 | - Add LOG info about config.fpw used and CodePage |
+| 2018/03/26 | FDBOZZO | v1.19.51 | - Add LOG info about config.fpw used and CodePage |
 | | | | - Enhanced HELP dialog info when running FoxBin2Prg with double-click |
-| | | | - **Feature**: FKY file structure support (MACRO exporting to text fk2) |
+| | | | - **Feature**: FKY file structure support (MACRO file exporting only to text fk2) |
+| | | | - **Feature**: MEM file structure support (MEMORY file exporting only to text me2) |
 | | | | - **Feature**: Added automatic default language recognition for the supported ones (FR,DE,ES,EN) |
 | 2018/03/15 | FDBOZZO | [v1.19.50.3](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.50.3) | - **Bug Fix**: When adding some non-VFP text files like html,css,etc, in the text section of the project, FoxBin2Prg does not keep this selection when regenerating the PJX, leaving them in the files section (Darko Kezic) |
 | 2018/03/13 | FDBOZZO | [v1.19.50.2](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.50.2) | - **Bug Fix**: Regenerating pjm,"*" when CFG's extension:pj2=pjm does not regenerate all pjx included files (Darko Kezic) |
