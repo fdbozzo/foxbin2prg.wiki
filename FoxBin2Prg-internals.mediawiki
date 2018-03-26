@@ -103,7 +103,7 @@ No problem, just convert the .pjm to .pjx/.pjt sending to FoxBin2Prg, and it gen
 | 0=Keep DBF LastUpdate, 1=Clear DBF LastUpdate. Useful for Diff, minimizes differences.
 |-
 | Language: (auto)
-| Language of shown messages and LOGs. EN=English, FR=French, ES=Espaï¿½ol, DE=German, Not defined = AUTOMATIC [DEFAULT] (using VERSION(3))
+| Language of shown messages and LOGs. EN=English, FR=French, ES=Español, DE=German, Not defined = AUTOMATIC [DEFAULT] (using VERSION(3))
 |}
 <br />
 <br />
