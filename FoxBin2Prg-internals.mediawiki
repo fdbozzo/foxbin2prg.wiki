@@ -61,28 +61,34 @@ No problem, just convert the .pjm to .pjx/.pjt sending to FoxBin2Prg, and it gen
 | Where N is: 0=No support, 1=Generate TXT only (Diff), 2=Generate TXT and BIN (Merge), 4=Generate TXT with DATA for DIFF (DBF only)
 |-
 | PJX_Conversion_Support: 2
-| Default value is 2 - Bidirectional (tx2 and bin) support activated
+| Default value is 2 - Bidirectional (pj2 and bin) support activated
 |-
 | VCX_Conversion_Support: 2
-| Default value is 2 - Bidirectional (tx2 and bin) support activated
+| Default value is 2 - Bidirectional (vc2 and bin) support activated
 |-
 | SCX_Conversion_Support: 2
-| Default value is 2 - Bidirectional (tx2 and bin) support activated
+| Default value is 2 - Bidirectional (sc2 and bin) support activated
 |-
 | FRX_Conversion_Support: 2
-| Default value is 2 - Bidirectional (tx2 and bin) support activated
+| Default value is 2 - Bidirectional (fr2 and bin) support activated
 |-
 | LBX_Conversion_Support: 2
-| Default value is 2 - Bidirectional (tx2 and bin) support activated
+| Default value is 2 - Bidirectional (lb2 and bin) support activated
 |-
 | MNX_Conversion_Support: 2
-| Default value is 2 - Bidirectional (tx2 and bin) support activated
+| Default value is 2 - Bidirectional (mn2 and bin) support activated
+|-
+| FKY_Conversion_Support: 1
+| Default value is 1 - Text export (fk2) support activated
+|-
+| MEM_Conversion_Support: 1
+| Default value is 1 - Text export (me2) support activated
 |-
 | DBC_Conversion_Support: 2
-| Default value is 2 - Bidirectional (tx2 and bin) support activated
+| Default value is 2 - Bidirectional (dc2 and bin) support activated
 |-
 | DBF_Conversion_Support: 1
-| Default value is 1 - just tx2 support activated. The support for regenerating DBFs structures (value = 2) are disabled by default to not overrite data accidentally. When activating bidirectional support, keep in mind that Data is not restored, just the structure and indexes!. A value of 4 is used to export Structure and Data, but exported data is not imported again. A value of 8 is used for bidirectional support (No General fields!).
+| Default value is 1 - just db2 support activated. The support for regenerating DBFs structures (value = 2) are disabled by default to not overrite data accidentally. When activating bidirectional support, keep in mind that Data is not restored, just the structure and indexes!. A value of 4 is used to export Structure and Data, but exported data is not imported again. A value of 8 is used for bidirectional support (No General fields!).
 |-
 | UseClassPerFile: 0
 | 0=One library tx2 file, 1=Multiple file.class.tx2 files, 2=Multiple file.baseclass.class.tx2 files, including DBC members
