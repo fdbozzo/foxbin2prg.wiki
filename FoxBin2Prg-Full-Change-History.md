@@ -6,9 +6,9 @@ _**Note:** you can click on the version number for downloading this version from
 
 | Rel.Date | Developer | Version | Details |
 |----------|-----------|---------|---------|
-| 2018/06/20 | FDBOZZO | v1.19.51.2 | -  Bug Fix: When converting to text a DBF that belongs to a DBC with events disabled, conversion fails (Jairo Argüelles / Juan C. Perdomo) |
-| 2018/05/12 | FDBOZZO | v1.19.51.1 | - Bug Fix: If capitalization is used on a DBC view info, then related information is not exported correctly or entirely, so could be lost (SkySurfer1) |
-| 2018/03/26 | FDBOZZO | v1.19.51 | - Add LOG info about config.fpw used and CodePage |
+| 2018/06/20 | FDBOZZO | [v1.19.51.2](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.51.2) | -  **Bug Fix**: When converting to text a DBF that belongs to a DBC with events disabled, conversion fails (Jairo Argüelles / Juan C. Perdomo) |
+| 2018/05/12 | FDBOZZO | [v1.19.51.1](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.51.1) | - **Bug Fix**: If capitalization is used on a DBC view info, then related information is not exported correctly or entirely, so could be lost (SkySurfer1) |
+| 2018/03/26 | FDBOZZO | [v1.19.51](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.51) | - Add LOG info about config.fpw used and CodePage |
 | | | | - Enhanced HELP dialog info when running FoxBin2Prg with double-click |
 | | | | - **Feature**: FKY file structure support (MACRO file exporting only to text fk2) |
 | | | | - **Feature**: MEM file structure support (MEMORY file exporting only to text me2) |
@@ -18,7 +18,7 @@ _**Note:** you can click on the version number for downloading this version from
 | 2018/03/12 | FDBOZZO | [v1.19.50.1](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.50.1) | - **Bug Fix**: When using the CFG configuration "extension: pj2=pjm" treat the pjm as pj2 and not as SourceSafe-compatible pjm (Darko Kezic) |
 | 2018/03/06 | FDBOZZO | [v1.19.50](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.50) | - Added a new CFG "BodyDevInfo" switch to control the DevInfo body data of PJX. It is disabled by default because DevInfo normally have compiled data that can be regenerated and causes many differences on source control tools |
 | | | | - New PRG_Compat_Level CFG value to make generated SC2/VC2 code more PRG compatible |
-| | | | - Bug Fix: PJX homedir related fields do not always are sincronized |
+| | | | - **Bug Fix**: PJX homedir related fields do not always are sincronized |
 | | | | - Workaround to export DBF metadata without the security part of the DBC blocking it, when DBCEvents are enabled. |
 | 2018/02/03 | FDBOZZO | [v1.19.49.8](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.8) | - **Bug Fix**: When converting a VCX corrupted with duplicated objects to text, "The specified key already exists" error is thrown (Kirides) |
 | 2018/01/11 | FDBOZZO | [v1.19.49.7](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.49.7) | - **Bug Fix**: When converting a DBF an error is thrown if there is a field called X or I (Francisco Prieto) |
