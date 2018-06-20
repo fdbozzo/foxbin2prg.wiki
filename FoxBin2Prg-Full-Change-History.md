@@ -6,6 +6,8 @@ _**Note:** you can click on the version number for downloading this version from
 
 | Rel.Date | Developer | Version | Details |
 |----------|-----------|---------|---------|
+| 2018/06/20 | FDBOZZO | v1.19.51.2 | -  Bug Fix: When converting to text a DBF that belongs to a DBC with events disabled, conversion fails (Jairo Argüelles / Juan C. Perdomo) |
+| 2018/05/12 | FDBOZZO | v1.19.51.1 | - Bug Fix: If capitalization is used on a DBC view info, then related information is not exported correctly or entirely, so could be lost (SkySurfer1) |
 | 2018/03/26 | FDBOZZO | v1.19.51 | - Add LOG info about config.fpw used and CodePage |
 | | | | - Enhanced HELP dialog info when running FoxBin2Prg with double-click |
 | | | | - **Feature**: FKY file structure support (MACRO file exporting only to text fk2) |
