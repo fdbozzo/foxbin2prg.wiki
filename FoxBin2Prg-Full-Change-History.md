@@ -9,7 +9,7 @@ _**Note:** you can click on the version number for downloading this version from
 | 2002/04/01 | FDBOZZO | [v1.19.51.6](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.51.6) | - Add some fixes to existent ut_tests |
 | | | | -  **Bug Fix**: At least one of the class-per-file files do not have CR_LF at the end, then when assembling the class or form some structures (ENDIF/ENDCASE/ENDDEF/etc) can be joined with the next, making them erroneous (Ryan Harris) |
 | | | | -  **Bug Fix**: Incompatible with VFPA (#36) (Eric Selje) |
-| | | | -  **Bug Fix**: Manejo de AutoIncrement incompatible con Project Explorer (Dan Lauer) [Fixed by Doug Hennig] |
+| | DH | | -  **Bug Fix**: Manejo de AutoIncrement incompatible con Project Explorer (Dan Lauer) [Fixed by Doug Hennig] |
 | | | | -  **Bug Fix**: DBF conversion fails if some field name is a reserved keyword like UNIQUE (DAJU78) |
 | | | | -  **Bug Fix**: VCX/SCX properties named "note" are not properly converted (Tracy Pearson) |
 | 2019/02/24 | FDBOZZO | [v1.19.51.5](https://github.com/fdbozzo/foxbin2prg/tree/v1.19.51.5) | -  **Feature**: Issue#32  Make FoxBin2Prg more COM friendly when using ESC key (Tracy Pearson) |
