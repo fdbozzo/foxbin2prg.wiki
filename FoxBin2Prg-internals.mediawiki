@@ -506,11 +506,11 @@ This is a list of available methods and properties:
 | Returns 1 if a CFG is found for the indicated DBF, or 0 if not
 |-
 | hasSupport_Bin2Prg
-| loCnv.hasSupport_Bin2Prg( cFilename.ext | cExt )
+| loCnv.hasSupport_Bin2Prg( cFilename.ext -or- cExt )
 | Returns .T. if there is support for converting the file or filetype indicated to text
 |-
 | hasSupport_Prg2Bin
-| loCnv.hasSupport_Prg2Bin( cFilename.ext | cExt )
+| loCnv.hasSupport_Prg2Bin( cFilename.ext -or- cExt )
 | Returns .T. if there is support for converting the file or filetype indicated to binary
 |-
 | evaluateConfiguration
