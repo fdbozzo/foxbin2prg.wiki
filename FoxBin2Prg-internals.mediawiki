@@ -609,10 +609,15 @@ When running from a DOS window, you can get the output to console (same order as
 </pre>
 
 
+The first line means:
+
+Input file ('''I'''), Processed ('''P1'''), Without Errors ('''E0'''), Supported ('''S1'''), Not Extended file ('''X0''') and the Full path filename
+<br />
 The last line means:
 
-Output file ('''O'''), Processed ('''P1'''), Without Errors ('''E0'''), Supported ('''S1'''), Not Extended file ('''X0''') and the Full path filename
+Output file ('''O'''), Processed ('''P1'''), Without Errors ('''E0'''), Supported ('''S1'''), Extended file ('''X1''') and the Full path filename
 <br />
+
 <br />
 <br />
 
